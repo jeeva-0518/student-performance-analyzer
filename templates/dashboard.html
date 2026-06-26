@@ -1,0 +1,264 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | Student Performance Analyzer{% endblock %}
+
+{% block content %}
+<div class="bg-slate-50 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Dashboard Header -->
+        <div class="md:flex md:items-center md:justify-between mb-8 pb-5 border-b border-slate-200">
+            <div class="flex-1 min-w-0">
+                <div class="flex items-center space-x-2 text-xs font-semibold text-slate-500 uppercase tracking-widest mb-1">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    <span>Analyzed File: <span class="font-mono text-indigo-600 font-bold bg-indigo-50 px-1.5 py-0.5 rounded">{{ filename }}</span></span>
+                </div>
+                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight sm:truncate">
+                    Analytics Dashboard
+                </h2>
+            </div>
+            <div class="mt-4 flex md:mt-0 md:ml-4 space-x-3">
+                <a href="/" class="inline-flex items-center px-4 py-2 border border-slate-300 rounded-xl bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer">
+                    Upload Another File
+                </a>
+                <button onclick="window.print()" class="inline-flex items-center px-4 py-2 border border-transparent rounded-xl bg-indigo-600 text-sm font-medium text-white hover:bg-indigo-700 shadow-sm hover:shadow transition-all cursor-pointer">
+                    Download Print Report
+                </button>
+            </div>
+        </div>
+
+        <!-- Metric Cards -->
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 mb-8">
+            <!-- Total Students -->
+            <div class="bg-white overflow-hidden shadow-sm rounded-2xl border border-slate-100 p-6 flex items-center">
+                <div class="p-3 bg-indigo-50 text-indigo-600 rounded-xl mr-5">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-slate-500 truncate">Total Students</p>
+                    <p class="text-3xl font-extrabold text-slate-900 mt-1">{{ metrics.total_students }}</p>
+                </div>
+            </div>
+
+            <!-- Class Average -->
+            <div class="bg-white overflow-hidden shadow-sm rounded-2xl border border-slate-100 p-6 flex items-center">
+                <div class="p-3 bg-emerald-50 text-emerald-600 rounded-xl mr-5">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-slate-500 truncate">Class Average Marks</p>
+                    <p class="text-3xl font-extrabold text-slate-900 mt-1">{{ metrics.class_average }}%</p>
+                </div>
+            </div>
+
+            <!-- Strongest Subject -->
+            <div class="bg-white overflow-hidden shadow-sm rounded-2xl border border-slate-100 p-6 flex items-center">
+                <div class="p-3 bg-amber-50 text-amber-600 rounded-xl mr-5">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-slate-500 truncate">Strongest Subject</p>
+                    <p class="text-lg font-bold text-slate-900 mt-1 truncate">{{ metrics.performance_insights.strongest }}</p>
+                    <span class="text-xs text-emerald-600 font-semibold">{{ metrics.performance_insights.strongest_avg }}% Avg</span>
+                </div>
+            </div>
+
+            <!-- At Risk Students -->
+            <div class="bg-white overflow-hidden shadow-sm rounded-2xl border border-slate-100 p-6 flex items-center">
+                <div class="p-3 bg-rose-50 text-rose-600 rounded-xl mr-5">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-slate-500 truncate">Students At Risk (&lt;50%)</p>
+                    <p class="text-3xl font-extrabold text-slate-900 mt-1">{{ metrics.at_risk_students|length }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <!-- Grade Distribution -->
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
+                <h3 class="text-lg font-bold text-slate-900 mb-4">Grade Distribution Summary</h3>
+                <div class="relative h-64">
+                    <canvas id="gradeChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Subject Comparison -->
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
+                <h3 class="text-lg font-bold text-slate-900 mb-4">Subject-wise Average Comparison</h3>
+                <div class="relative h-64">
+                    <canvas id="subjectChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Academic Support Risk Panel -->
+        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center">
+                    <span class="w-2.5 h-2.5 bg-rose-500 rounded-full mr-2"></span>
+                    Student Support Intervention Required (Threshold &lt; 50%)
+                </h3>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-100">
+                    {{ metrics.at_risk_students|length }} Flagged
+                </span>
+            </div>
+            
+            {% if metrics.at_risk_students %}
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-slate-100">
+                        <thead>
+                            <tr class="bg-slate-50">
+                                <th class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Student Name</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Overall Average</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Assigned Grade</th>
+                                <th class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Recommended Intervention</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            {% for r_student in metrics.at_risk_students %}
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-slate-900">{{ r_student.name }}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-red-100 text-red-800">
+                                            {{ r_student.average }}%
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-slate-900 font-bold">{{ r_student.grade }}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">Provide secondary tutorial classes and focused homework sessions.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else: %}
+                <div class="py-8 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200">
+                    <p class="text-slate-500 text-sm font-medium">Excellent work! No students are currently performing below the support threshold.</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Detailed Student Marksheet -->
+        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 mb-8">
+            <h3 class="text-lg font-bold text-slate-900 mb-4">Complete Student Performance Spreadsheet</h3>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-100">
+                    <thead>
+                        <tr class="bg-slate-50">
+                            <th class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Student Name</th>
+                            {% for sub in subjects %}
+                                <th class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">{{ sub }}</th>
+                            {% endfor %}
+                            <th class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Average Score</th>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Overall Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        {% for student in students %}
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-slate-900">{{ student.Name }}</td>
+                                {% for sub in subjects %}
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
+                                        {{ student[sub] }}
+                                    </td>
+                                {% endfor %}
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-slate-900">
+                                    {{ student.Average }}%
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-bold">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold 
+                                    {% if student.Grade == 'A' %}bg-green-100 text-green-800
+                                    {% elif student.Grade == 'B' %}bg-indigo-100 text-indigo-800
+                                    {% elif student.Grade == 'C' %}bg-sky-100 text-sky-800
+                                    {% elif student.Grade == 'D' %}bg-yellow-100 text-yellow-800
+                                    {% elif student.Grade == 'E' %}bg-amber-100 text-amber-800
+                                    {% else %}bg-red-100 text-red-800{% endif %}">
+                                        {{ student.Grade }}
+                                    </span>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Serialize metrics from Jinja to JS for chart rendering
+    const gradeData = {{ metrics.grade_distribution | tojson }};
+    const subjectData = {{ metrics.subject_averages | tojson }};
+
+    // Render Grade Distribution Chart
+    const ctxGrade = document.getElementById('gradeChart').getContext('2d');
+    new Chart(ctxGrade, {
+        type: 'bar',
+        data: {
+            labels: Object.keys(gradeData),
+            datasets: [{
+                label: 'Number of Students',
+                data: Object.values(gradeData),
+                backgroundColor: [
+                    'rgba(34, 197, 94, 0.75)',  // A (Green)
+                    'rgba(99, 102, 241, 0.75)',  // B (Indigo)
+                    'rgba(14, 165, 233, 0.75)',  // C (Sky Blue)
+                    'rgba(234, 179, 8, 0.75)',   // D (Yellow)
+                    'rgba(249, 115, 22, 0.75)',   // E (Orange)
+                    'rgba(239, 68, 68, 0.75)'     // F (Red)
+                ],
+                borderRadius: 8,
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { precision: 0 }
+                }
+            }
+        }
+    });
+
+    // Render Subject averages chart
+    const ctxSubject = document.getElementById('subjectChart').getContext('2d');
+    new Chart(ctxSubject, {
+        type: 'bar',
+        data: {
+            labels: Object.keys(subjectData),
+            datasets: [{
+                label: 'Average Score (%)',
+                data: Object.values(subjectData),
+                backgroundColor: 'rgba(99, 102, 241, 0.65)',
+                borderColor: '#4f46e5',
+                borderWidth: 2,
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

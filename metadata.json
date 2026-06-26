@@ -1,0 +1,6 @@
+{
+  "name": "Student Performance Analyzer",
+  "description": "Interactive classroom educational analytics dashboard with AI-powered reporting and custom grade distribution analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
